@@ -8,6 +8,10 @@
 #     sensor.co2:
 #       device_class: carbon_dioxide
 #       unit_of_measurement: "ppm"
+#     sensor.tvoc:
+#       friendly_name: "TVOC（推测）"
+#       device_class: volatile_organic_compounds
+#       unit_of_measurement: "μg/m³"
 
 light:
   # 主卧的灯
@@ -178,10 +182,11 @@ sensor:
     sync_state: false
 
   - name: "TVOC"
-    state_address: "6/3/81"
-    type: 2byte_float
+    state_address: "6/4/81"
+    type: 2byte_unsigned
     sync_state: every 5
-    # TVOC 单位尚未核实，暂不指定设备类别。
+    # 本户 6/3/81 持续返回 0。暂将 6/4/81 视作 TVOC，单位推测为 μg/m³。
+    # 组地址含义和单位均未核实。使用前请核对面板或 ETS 工程。
 
   - name: "Temp_DS"
     state_address: "6/5/81"
