@@ -1,0 +1,269 @@
+# 六幅窗帘的可选组件、安装和校准见 CURTAINS_109.md。
+# 109 户型。在 configuration.yaml 中添加 knx: !include KNX_109.yaml
+# 如已有 homeassistant 或 customize 配置，请合并以下可选的传感器设置。
+# homeassistant:
+#   customize:
+#     sensor.pm2_5:
+#       device_class: pm25
+#       unit_of_measurement: "μg/m³"
+#     sensor.co2:
+#       device_class: carbon_dioxide
+#       unit_of_measurement: "ppm"
+#     sensor.tvoc:
+#       friendly_name: "TVOC（推测）"
+#       device_class: volatile_organic_compounds
+#       unit_of_measurement: "μg/m³"
+
+light:
+  # 主卧的灯
+  - name: "MainBedroom_Light_Main"
+    address: "1/0/37"
+    state_address: "1/0/37"
+
+  - name: "MainBedroom_Light_Ambient"
+    address: "1/0/35"
+    state_address: "1/0/35"
+
+  - name: "MainBedroom_Light_Strip"
+    address: "1/0/36"
+    state_address: "1/0/36"
+
+  # 主卫的灯
+  - name: "MainBathroom_Light_Main"
+    address: "1/0/23"
+    state_address: "1/0/23"
+
+  - name: "MainBathroom_Light_Strip"
+    address: "1/0/22"
+    state_address: "1/0/22"
+
+  # 客厅的灯
+  - name: "Livingroom_Light_Main"
+    address: "1/0/21"
+    state_address: "1/0/21"
+
+  - name: "Livingroom_Light_Strip"
+    address: "1/0/19"
+    state_address: "1/0/19"
+
+  - name: "Livingroom_Light_Ambient"
+    address: "1/0/17"
+    state_address: "1/0/17"
+
+  - name: "Livingroom_Light_Dinning"
+    address: "1/0/20"
+    state_address: "1/0/20"
+
+  # 次卧的灯
+  - name: "SubBedroom_Light_Main"
+    address: "1/0/24"
+    state_address: "1/0/24"
+
+  - name: "SubBedroom_Light_Strip"
+    address: "1/0/34"
+    state_address: "1/0/34"
+
+  - name: "SubBedroom_Light_Ambient"
+    address: "1/0/33"
+    state_address: "1/0/33"
+
+  # 玄关的灯
+  - name: "Foyer_Light_Main"
+    address: "1/0/18"
+    state_address: "1/0/18"
+
+climate:
+  # 主卧空调
+  - name: "MainBedroom_AC"
+    on_off_address: "12/1/4"
+    on_off_state_address: "12/1/132"
+    controller_mode_address: "12/2/4"
+    controller_mode_state_address: "12/2/132"
+    temperature_address: "12/5/132"
+    target_temperature_address: "12/4/4"
+    target_temperature_state_address: "12/4/132"
+    controller_modes: ["Dry", "Off", "Heat", "Cool", "Fan only"]
+    temperature_step: 1.0
+    min_temp: 16.0
+    max_temp: 30.0
+  # 书房空调
+  - name: "Study_AC"
+    on_off_address: "12/1/3"
+    on_off_state_address: "12/1/131"
+    controller_mode_address: "12/2/3"
+    controller_mode_state_address: "12/2/131"
+    temperature_address: "12/5/131"
+    target_temperature_address: "12/4/3"
+    target_temperature_state_address: "12/4/131"
+    controller_modes: ["Dry", "Off", "Heat", "Cool", "Fan only"]
+    temperature_step: 1.0
+    min_temp: 16.0
+    max_temp: 30.0
+  # 客厅空调
+  - name: "LivingRoom_AC"
+    on_off_address: "12/1/2"
+    on_off_state_address: "12/1/130"
+    controller_mode_address: "12/2/2"
+    controller_mode_state_address: "12/2/130"
+    temperature_address: "12/5/130"
+    target_temperature_address: "12/4/2"
+    target_temperature_state_address: "12/4/130"
+    controller_modes: ["Dry", "Off", "Heat", "Cool", "Fan only"]
+    temperature_step: 1.0
+    min_temp: 16.0
+    max_temp: 30.0
+  # 次卧空调
+  - name: "SubBedroom_AC"
+    on_off_address: "12/1/1"
+    on_off_state_address: "12/1/129"
+    controller_mode_address: "12/2/1"
+    controller_mode_state_address: "12/2/129"
+    temperature_address: "12/5/129"
+    target_temperature_address: "12/4/1"
+    target_temperature_state_address: "12/4/129"
+    controller_modes: ["Dry", "Off", "Heat", "Cool", "Fan only"]
+    temperature_step: 1.0
+    min_temp: 16.0
+    max_temp: 30.0
+
+select:
+  - name: "Ventilation_System_Speed"
+    address: "14/3/1"
+    payload_length: 1
+    options:
+      - option: "低速"
+        payload: 1
+      - option: "中速"
+        payload: 2
+      - option: "高速"
+        payload: 3
+
+sensor:
+  # 仅监听指令，不主动读总线。单字节 1 开、2 关、0 停，无位置反馈。
+  - name: "curtain_cmd_65"  # 客厅布帘
+    state_address: "2/0/65"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_66"  # 客厅纱帘
+    state_address: "2/0/66"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_67"  # 主卧布帘
+    state_address: "2/0/67"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_68"  # 主卧纱帘
+    state_address: "2/0/68"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_69"  # 次卧布帘
+    state_address: "2/0/69"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_70"  # 次卧纱帘
+    state_address: "2/0/70"
+    type: 1byte_unsigned
+    sync_state: false
+
+  - name: "entrance_panel"
+    state_address: "0/0/17"
+    type: 1byte_unsigned
+    sync_state: false
+
+  - name: "Panel2"
+    state_address: "0/0/18"
+    type: 1byte_unsigned
+    sync_state: false
+
+  - name: "Panel3"
+    state_address: "0/0/19"
+    type: 1byte_unsigned
+    sync_state: false
+
+  - name: "Panel4"
+    state_address: "0/0/20"
+    type: 1byte_unsigned
+    sync_state: false
+
+  - name: "PM2_5"
+    state_address: "6/1/81"
+    type: 2byte_unsigned
+    sync_state: every 5
+    # 可在 homeassistant.customize 中设置 device_class 和单位
+
+  - name: "AQI"
+    state_address: "6/1/82"
+    type: 2byte_float
+    sync_state: false
+    device_class: "aqi"
+
+  - name: "CO2"
+    state_address: "6/2/81"
+    type: 2byte_unsigned
+    sync_state: every 5
+    # 可在 homeassistant.customize 中设置 device_class 和单位
+
+  - name: "HCHO"
+    state_address: "6/2/82"
+    type: 2byte_float
+    sync_state: false
+
+  - name: "TVOC"
+    state_address: "6/4/81"
+    type: 2byte_unsigned
+    sync_state: every 5
+    # 本户 6/3/81 持续返回 0。暂将 6/4/81 视作 TVOC，单位推测为 μg/m³。
+    # 组地址含义和单位均未核实。使用前请核对面板或 ETS 工程。
+
+  - name: "Temp_DS"
+    state_address: "6/5/81"
+    type: temperature
+    sync_state: every 5
+    device_class: "temperature"
+
+  - name: "Humidity_DS"
+    state_address: "6/6/81"
+    type: humidity
+    sync_state: every 5
+    device_class: "humidity"
+
+switch:
+  - name: "s_26"
+    address: "1/0/38"
+    state_address: "1/0/38"
+
+  - name: "s_27"
+    address: "1/0/39"
+    state_address: "1/0/39"
+
+  - name: "s_28"
+    address: "1/0/40"
+    state_address: "1/0/40"
+
+  - name: "ventilation_system_switch"
+    address: "14/1/1"
+    state_address: "14/1/1"
+
+event:
+# 客厅灯带
+  - address:
+    - "1/0/19"
+
+# 面板
+  - address:
+    - "0/0/17"
+    type: "1byte_unsigned"
+
+  - address:
+    - "0/0/18"
+    type: "1byte_unsigned"
+
+# 主卧的灯
+  - address:
+    - "1/0/35"
+
+  - address:
+    - "1/0/36"
+
+  - address:
+    - "1/0/37"

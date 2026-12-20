@@ -1,0 +1,151 @@
+- cover:
+  - name: 客厅布帘
+    unique_id: deepsmart_109_curtain_65
+    default_entity_id: cover.livingroom_drape
+    device_class: curtain
+    state: '{% set phase = state_attr(''sensor.ds109_estimate_65'',''phase'') %}{{ phase if phase in [''opening'',''closing''] else none }}'
+    open_cover:
+    - action: curtain109.move
+      data:
+        channel: '65'
+        position: 100
+    close_cover:
+    - action: curtain109.move
+      data:
+        channel: '65'
+        position: 0
+    stop_cover:
+    - action: curtain109.move
+      data:
+        channel: '65'
+    position: '{{ states(''sensor.ds109_estimate_65'') | int(none) }}'
+    set_cover_position:
+    - action: curtain109.move
+      data:
+        channel: '65'
+        position: '{{ position }}'
+  - name: 客厅纱帘
+    unique_id: deepsmart_109_curtain_66
+    default_entity_id: cover.livingroom_sheer
+    device_class: curtain
+    state: '{% set phase = state_attr(''sensor.ds109_estimate_66'',''phase'') %}{{ phase if phase in [''opening'',''closing''] else none }}'
+    open_cover:
+    - action: curtain109.move
+      data:
+        channel: '66'
+        position: 100
+    close_cover:
+    - action: curtain109.move
+      data:
+        channel: '66'
+        position: 0
+    stop_cover:
+    - action: curtain109.move
+      data:
+        channel: '66'
+    position: '{{ states(''sensor.ds109_estimate_66'') | int(none) }}'
+    set_cover_position:
+    - action: curtain109.move
+      data:
+        channel: '66'
+        position: '{{ position }}'
+  - name: 主卧布帘
+    unique_id: deepsmart_109_curtain_67
+    default_entity_id: cover.mainbedroom_drape
+    device_class: curtain
+    state: '{% set phase = state_attr(''sensor.ds109_estimate_67'',''phase'') %}{{ phase if phase in [''opening'',''closing''] else none }}'
+    open_cover:
+    - action: curtain109.move
+      data:
+        channel: '67'
+        position: 100
+    close_cover:
+    - action: curtain109.move
+      data:
+        channel: '67'
+        position: 0
+    stop_cover:
+    - action: curtain109.move
+      data:
+        channel: '67'
+    position: '{{ states(''sensor.ds109_estimate_67'') | int(none) }}'
+    set_cover_position:
+    - action: curtain109.move
+      data:
+        channel: '67'
+        position: '{{ position }}'
+  - name: 主卧纱帘
+    unique_id: deepsmart_109_curtain_68
+    default_entity_id: cover.mainbedroom_sheer
+    device_class: curtain
+    state: '{% set phase = state_attr(''sensor.ds109_estimate_68'',''phase'') %}{{ phase if phase in [''opening'',''closing''] else none }}'
+    open_cover:
+    - action: curtain109.move
+      data:
+        channel: '68'
+        position: 100
+    close_cover:
+    - action: curtain109.move
+      data:
+        channel: '68'
+        position: 0
+    stop_cover:
+    - action: curtain109.move
+      data:
+        channel: '68'
+    position: '{{ states(''sensor.ds109_estimate_68'') | int(none) }}'
+    set_cover_position:
+    - action: curtain109.move
+      data:
+        channel: '68'
+        position: '{{ position }}'
+  - name: 次卧布帘
+    unique_id: deepsmart_109_curtain_69
+    default_entity_id: cover.subbedroom_drape
+    device_class: curtain
+    state: '{% set phase = state_attr(''sensor.ds109_estimate_69'',''phase'') %}{{ phase if phase in [''opening'',''closing''] else none }}'
+    open_cover:
+    - action: curtain109.move
+      data:
+        channel: '69'
+        position: 100
+    close_cover:
+    - action: curtain109.move
+      data:
+        channel: '69'
+        position: 0
+    stop_cover:
+    - action: curtain109.move
+      data:
+        channel: '69'
+    position: '{{ states(''sensor.ds109_estimate_69'') | int(none) }}'
+    set_cover_position:
+    - action: curtain109.move
+      data:
+        channel: '69'
+        position: '{{ position }}'
+  - name: 次卧纱帘
+    unique_id: deepsmart_109_curtain_70
+    default_entity_id: cover.subbedroom_sheer
+    device_class: curtain
+    state: '{% set phase = state_attr(''sensor.ds109_estimate_70'',''phase'') %}{{ phase if phase in [''opening'',''closing''] else none }}'
+    open_cover:
+    - action: curtain109.move
+      data:
+        channel: '70'
+        position: 100
+    close_cover:
+    - action: curtain109.move
+      data:
+        channel: '70'
+        position: 0
+    stop_cover:
+    - action: curtain109.move
+      data:
+        channel: '70'
+    position: '{{ states(''sensor.ds109_estimate_70'') | int(none) }}'
+    set_cover_position:
+    - action: curtain109.move
+      data:
+        channel: '70'
+        position: '{{ position }}'

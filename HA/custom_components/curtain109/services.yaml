@@ -1,0 +1,53 @@
+move:
+  name: 窗帘定位
+  description: 设定估算开度，留空则停止运动。
+  fields:
+    channel:
+      name: 通道
+      required: true
+      selector:
+        select:
+          options: ["65", "66", "67", "68", "69", "70"]
+    position:
+      name: 开度
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+calibrate:
+  name: 校准当前开度
+  description: 输入实际观察到的开度，记录时间与开度的对应点。不会驱动电机。
+  fields:
+    channel:
+      name: 通道
+      required: true
+      selector:
+        select:
+          options: ["65","66","67","68","69","70"]
+    observed:
+      name: 实测开度
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 99
+          unit_of_measurement: "%"
+sync_position:
+  name: 校正当前位置
+  description: 窗帘静止时填写实际开度，不移动电机，不修改标定曲线。
+  fields:
+    channel:
+      name: 通道
+      required: true
+      selector:
+        select:
+          options: ["65","66","67","68","69","70"]
+    observed:
+      name: 实测开度
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
