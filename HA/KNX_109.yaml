@@ -1,3 +1,4 @@
+# 六幅窗帘的可选组件、安装和校准见 CURTAINS_109.md。
 # 109 户型。在 configuration.yaml 中添加 knx: !include KNX_109.yaml
 # 如已有 homeassistant 或 customize 配置，请合并以下可选的传感器设置。
 # homeassistant:
@@ -138,6 +139,32 @@ select:
         payload: 3
 
 sensor:
+  # 仅监听指令，不主动读总线。单字节 1 开、2 关、0 停，无位置反馈。
+  - name: "curtain_cmd_65"  # 客厅布帘
+    state_address: "2/0/65"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_66"  # 客厅纱帘
+    state_address: "2/0/66"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_67"  # 主卧布帘
+    state_address: "2/0/67"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_68"  # 主卧纱帘
+    state_address: "2/0/68"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_69"  # 次卧布帘
+    state_address: "2/0/69"
+    type: 1byte_unsigned
+    sync_state: false
+  - name: "curtain_cmd_70"  # 次卧纱帘
+    state_address: "2/0/70"
+    type: 1byte_unsigned
+    sync_state: false
+
   - name: "entrance_panel"
     state_address: "0/0/17"
     type: 1byte_unsigned
